@@ -6,6 +6,7 @@ Static site on GitHub Pages (custom domain in `CNAME`). Pushing to `main` publis
 - Clean URLs only: every page is a folder with `index.html` (`/about/`, `/publications/`, `/talks/`). Never link to `*.html` or `index.html`.
 - Pieces published on the site live at `/<slug>/index.html`; copy `sample-article/`. Slug = the title in lowercase ASCII words joined by hyphens (Turkish letters transliterated, no numbers or symbols), as on ordaf.org. Remove the `noindex` line in real pieces, add the page to `sitemap.xml`, and make its share image with `node tools/make_share_image.js <slug>` (writes `/<slug>/og.jpg`).
 - Data: `writing.js` (publications) and `talks.js` (talks, media). Lists sort themselves; the home page shows the newest four non-book publications and five talks.
+- After changing `writing.js`, `talks.js`, `links.js` or `fonts.css`, run `python3 tools/stamp_versions.py` so browsers load the new version.
 - `cv.pdf` is generated from the same data; regenerate it whenever the data changes.
 
 ## Content rules
