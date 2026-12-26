@@ -6,7 +6,7 @@
 // role: 'editor' or 'prepared' (yayına hazırlayan); isbn: for books
 // lang: 'tr' for pieces published only in Turkish (title = original, titleEn = English translation)
 // titleTr / urlTr: Turkish version of a piece also published in English (kept for reference, not shown)
-// pieces published on this site: url:'posts/<slug>.html' and no outlet (copy posts/sample.html to make the page)
+// pieces published on this site: url:'/<slug>/' and no outlet (copy sample-article/ to a folder named after the title)
 // en: one-sentence summary; with: co-authors (co-editors for edited books); authors: full author list in published order (used in the CV); inBook/editors/pages: for book chapters
 window.WRITING = [
 {date:'2027',type:'b',role:'author',forthcoming:true,outlet:'Bristol University Press',
@@ -111,11 +111,11 @@ window.WRITING = [
 {date:'2014',type:'b',role:'prepared',lang:'tr',outlet:'Taş Mektep Yayıncılık / ORDAF',
  title:'Osmanlı-İran Sınırından Anılar: Türk-İran Hudutlarında Neler Gördüm / 1913–1914 Türk-İran Sınır Çizimi',
  titleEn:'Memoirs from the Ottoman–Iranian Border: What I Saw on the Turkish–Iranian Frontier / The Turco-Persian Boundary Delimitation of 1913–1914',
- en:"An edition of the accounts by Aziz Samih İlter and C. H. D. Ryder of the delimitation of the Ottoman–Iranian border in 1913–1914."}
+ en:"An edition, with an introductory study, of the accounts by Aziz Samih İlter and C. H. D. Ryder of the delimitation of the Ottoman–Iranian border in 1913–1914."}
 ];
 // Newest first, forthcoming items on top, whatever order they are entered in
 WRITING.sort((a,b)=>(b.forthcoming?1:0)-(a.forthcoming?1:0)||b.date.localeCompare(a.date));
-// Category order on the Publications page; [plural, singular, link name (writing.html#books)]
+// Category order on the Publications page; [plural, singular, link name (/publications/#books)]
 window.WTYPE = {
   b:['Books','Book','books'],
   j:['Research articles','Research article','articles'],

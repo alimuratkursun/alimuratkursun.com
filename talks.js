@@ -29,7 +29,7 @@ window.TALKS = [
  den:'A conversation on the argument of “Shrinking Buffers”.'}
 ];
 TALKS.sort((a,b)=>b.date.localeCompare(a.date));
-// [plural, singular, link name (talks.html#papers)]
+// [plural, singular, link name (/talks/#papers)]
 window.TTYPE = {
   paper:['Conference papers','Conference paper','papers'],
   seminar:['Seminars','Seminar','seminars'],

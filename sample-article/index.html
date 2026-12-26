@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- ARTICLE TEMPLATE: copy this file to posts/<slug>.html, then change the title, description, date and body. -->
+<!-- ARTICLE TEMPLATE: copy this folder to /<slug>/ (slug = title in lowercase words joined by hyphens), then change the title, description, date and body. -->
 <title>Sample article title · Ali Murat Kurşun</title>
 <meta name="description" content="One-sentence standfirst of the article.">
 <meta name="robots" content="noindex"><!-- remove this line in real articles -->
@@ -13,8 +13,8 @@
 <meta property="og:description" content="One-sentence standfirst of the article.">
 <meta property="og:image" content="https://alimuratkursun.com/og.jpg">
 <meta property="article:published_time" content="2026-12-26">
-<link rel="canonical" href="https://alimuratkursun.com/posts/sample.html">
-<meta property="og:url" content="https://alimuratkursun.com/posts/sample.html">
+<link rel="canonical" href="https://alimuratkursun.com/sample-article/">
+<meta property="og:url" content="https://alimuratkursun.com/sample-article/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
@@ -86,20 +86,20 @@ header .w{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;min-height:6
 <body>
 
 <header id="hdr"><div class="w">
-<a class="brand" href="../index.html">Ali Murat Kurşun</a>
+<a class="brand" href="../">Ali Murat Kurşun</a>
 <button class="tog" id="tog" aria-expanded="false" aria-controls="menu">Menu</button>
 <nav class="menu" id="menu" aria-label="Menu">
-<a href="../about.html">About</a>
-<a href="../index.html#research">Research</a>
-<a href="../writing.html" aria-current="page">Publications</a>
-<a href="../talks.html">Talks</a>
-<a href="../index.html#contact">Contact</a>
+<a href="../about/">About</a>
+<a href="../#research">Research</a>
+<a href="../publications/" aria-current="page">Publications</a>
+<a href="../talks/">Talks</a>
+<a href="../#contact">Contact</a>
 </nav>
 </div></header>
 
 <main class="w">
 <article class="art" id="art" data-type="Commentary" data-date="2026-12-26">
-<a class="back" href="../writing.html">← Publications</a>
+<a class="back" href="../publications/">← Publications</a>
 <p class="kick"><b>Commentary</b> · <time datetime="2026-12-26">26 December 2026</time> · <span id="rt">5 min read</span></p>
 <h1 id="ttl">Sample article title: how a piece published on this site will look</h1>
 <p class="stand">The standfirst sits here: one or two sentences that state the argument of the piece, set slightly larger than the body.</p>
@@ -140,7 +140,7 @@ header .w{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;min-height:6
 <section class="more"><div class="w">
 <h2>More writing</h2>
 <div class="mg" id="mg"></div>
-<a class="all" href="../writing.html">All publications →</a>
+<a class="all" href="../publications/">All publications →</a>
 </div></section>
 
 <script src="../writing.js"></script>
@@ -162,13 +162,13 @@ document.getElementById('cpc').addEventListener('click',e=>copy(e.currentTarget,
 document.getElementById('cpl').addEventListener('click',e=>copy(e.currentTarget,url));
 document.getElementById('shx').href='https://x.com/intent/post?text='+encodeURIComponent(title+' via @alimuratkursun')+'&url='+encodeURIComponent(url);
 // three latest pieces other than books and this one
-const here=location.pathname.split('/').pop();
+const here=location.pathname;
 const M3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const items=(window.WRITING||[]).filter(w=>w.type!=='b'&&w.type!=='ch'&&!(w.url||'').endsWith(here)).slice(0,3);
+const items=(window.WRITING||[]).filter(w=>w.type!=='b'&&w.type!=='ch'&&(w.url||'')!==here).slice(0,3);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 document.getElementById('mg').innerHTML=items.map(w=>{const p=w.date.split('-').map(Number);const dt=p.length===3?`${p[2]} ${M3[p[1]-1]} ${p[0]}`:p[0];
- const u=w.url&&!/^https?:/.test(w.url)?'../'+w.url:w.url;
- return `<a href="${esc(u||'../writing.html')}"><p class="k">${WTYPE[w.type][1]} · ${dt}${w.outlet?' · '+esc(w.outlet):''}</p><h3>${esc(w.lang==='tr'?(w.titleEn||w.title):w.title)}</h3></a>`}).join('');
+ const u=w.url;
+ return `<a href="${esc(u||'../publications/')}"><p class="k">${WTYPE[w.type][1]} · ${dt}${w.outlet?' · '+esc(w.outlet):''}</p><h3>${esc(w.lang==='tr'?(w.titleEn||w.title):w.title)}</h3></a>`}).join('');
 }
 </script>
 </body>
