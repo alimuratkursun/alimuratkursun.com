@@ -1,0 +1,15 @@
+# alimuratkursun.com — site rules
+
+Static site on GitHub Pages (custom domain in `CNAME`). Pushing to `main` publishes.
+
+## Structure
+- Clean URLs only: every page is a folder with `index.html` (`/about/`, `/publications/`, `/talks/`). Never link to `*.html` or `index.html`.
+- Pieces published on the site live at `/<slug>/index.html`; copy `sample-article/`. Slug = the title in lowercase ASCII words joined by hyphens (Turkish letters transliterated, no numbers or symbols), as on ordaf.org. Remove the `noindex` line in real pieces and add the page to `sitemap.xml`.
+- Data: `writing.js` (publications) and `talks.js` (talks, media). Lists sort themselves; the home page shows the newest four non-book publications and five talks.
+- `cv.pdf` is generated from the same data; regenerate it whenever the data changes.
+
+## Content rules
+- The site is English only (British spelling). Turkish-language items: English title first, then the original title in italics with "· In Turkish".
+- Co-authors are kept in the data (`authors`, `with`) for the CV but not shown on the site.
+- No meta notes or explanations aimed at visitors ("entries marked ↗…", "recordings are on…").
+- Every page includes `links.js`: links to other sites open in a new tab (`target="_blank" rel="noopener noreferrer"`). Internal links open in the same tab.
