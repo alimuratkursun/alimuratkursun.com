@@ -3,6 +3,7 @@
 // date: 'YYYY-MM-DD', 'YYYY-MM' or 'YYYY'; period: 'Nov–Dec 2026' shows instead of the date; forthcoming: true for not-yet-published items
 // role (books only): 'author' or 'editor'; url can be left out
 // doi: shown under the summary for journal articles
+// role: 'editor' or 'prepared' (yayına hazırlayan); isbn: for books
 // lang: 'tr' for pieces published only in Turkish (title = original, titleEn = English translation)
 // titleTr / urlTr: Turkish version of a piece also published in English (kept for reference, not shown)
 // pieces published on this site: url:'posts/<slug>.html' and no outlet (copy posts/sample.html to make the page)
@@ -102,7 +103,15 @@ window.WRITING = [
 {date:'2016',type:'j',outlet:'International Journal 71(4), 608–629',doi:'10.1177/0020702016686382',authors:'Emel Parlar Dal and Ali Murat Kurşun',with:'Emel Parlar Dal',
  title:'Assessing Turkey’s middle power foreign policy in MIKTA: Goals, means, and impact',
  url:'https://doi.org/10.1177/0020702016686382',
- en:"Assesses Türkiye's middle power capacity within MIKTA through an analytical triad of goals, means and impact."}
+ en:"Assesses Türkiye's middle power capacity within MIKTA through an analytical triad of goals, means and impact."},
+{date:'2016',type:'b',role:'editor',lang:'tr',outlet:'Taş Mektep Yayınları / ORDAF',authors:'Ali Okumuş and Ali Murat Kurşun',with:'Ali Okumuş',isbn:'978-605-65628-8-4',
+ title:'Osmanlı’dan Cumhuriyet’e Toplum ve Siyaset',
+ titleEn:'Society and Politics from the Ottoman Empire to the Republic',
+ en:"An edited volume on society and politics in the passage from the Ottoman Empire to the Republic of Türkiye."},
+{date:'2014',type:'b',role:'prepared',lang:'tr',outlet:'Taş Mektep Yayıncılık / ORDAF',
+ title:'Osmanlı-İran Sınırından Anılar: Türk-İran Hudutlarında Neler Gördüm / 1913–1914 Türk-İran Sınır Çizimi',
+ titleEn:'Memoirs from the Ottoman–Iranian Border: What I Saw on the Turkish–Iranian Frontier / The Turco-Persian Boundary Delimitation of 1913–1914',
+ en:"An edition of the accounts by Aziz Samih İlter and C. H. D. Ryder of the delimitation of the Ottoman–Iranian border in 1913–1914."}
 ];
 // Newest first, forthcoming items on top, whatever order they are entered in
 WRITING.sort((a,b)=>(b.forthcoming?1:0)-(a.forthcoming?1:0)||b.date.localeCompare(a.date));
@@ -124,7 +133,7 @@ window.wRow = w => {
   else if (w.forthcoming) d = p[0] ? 'Forthcoming ' + p[0] : 'Forthcoming';
   else if (p.length < 3) d = String(p[0]);
   else d = p[2] + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][p[1]-1] + ' ' + p[0];
-  const role = w.role === 'editor' ? ' (editor)' : '';
+  const role = w.role === 'editor' ? ' (editor)' : w.role === 'prepared' ? ' (prepared for publication)' : '';
   const ext = /^https?:/.test(w.url || '');
   const out = w.outlet ? esc(w.outlet) + (ext ? ' ↗' : '') : '';
   const a = (u, s) => u ? `<a href="${esc(u)}">${esc(s)}</a>` : esc(s);
