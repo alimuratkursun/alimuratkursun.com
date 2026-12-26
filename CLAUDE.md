@@ -12,7 +12,7 @@ Static site on GitHub Pages (custom domain in `CNAME`). Pushing to `main` publis
 - The site is English only (British spelling). Turkish-language items: English title first, then the original title in italics with "· In Turkish".
 - Co-authors are kept in the data (`authors`, `with`) for the CV but not shown on the site.
 - No meta notes or explanations aimed at visitors ("entries marked ↗…", "recordings are on…").
-- Contact profile links carry small single-colour icons (Simple Icons paths, `fill="currentColor"`) next to their labels; no decorative icons elsewhere.
+- Contact profile links are icons only (Simple Icons paths, `fill="currentColor"`, with `aria-label` and `title`); no decorative icons elsewhere.
 - Every page includes `links.js`: links to other sites open in a new tab (`target="_blank" rel="noopener noreferrer"`). Internal links open in the same tab.
 
 ## Planned (agreed, not yet built)
