@@ -15,6 +15,7 @@ window.WRITING = [
 {date:'',type:'b',role:'editor',forthcoming:true,lang:'tr',outlet:'',
  title:'Türk Dünya Tahayyülü: Milliyetçi Muhafazakâr Entelijansiyada Uluslararası Fikri',
  titleEn:'The Turkish World Imaginary: The Idea of the International among Nationalist-Conservative Intellectuals',
+ url:'https://x.com/alimuratkursun/status/2134548938396979593',
  en:'An edited volume on how the nationalist-conservative intelligentsia in Türkiye has imagined the world and international order.'},
 {date:'2026-12-07',type:'a',lang:'tr',outlet:'Ortadoğu Analiz 22(145)',
  title:'Bölgesel Sahiplenme ve Dönüşen Ortadoğu Düzeni',
