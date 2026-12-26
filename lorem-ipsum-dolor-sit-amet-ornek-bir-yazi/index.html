@@ -164,7 +164,7 @@ const words=document.querySelector('.body').textContent.trim().split(/\s+/).leng
 document.getElementById('rt').textContent=Math.max(1,Math.round(words/220))+' min read';
 const [y,m,d]=art.dataset.date.split('-').map(Number);
 const M=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const url=location.href.split('#')[0];
+const cl=document.querySelector('link[rel=canonical]');const url=cl?cl.href:location.href.split('#')[0];
 const cite=`Kurşun, Ali Murat. “${title}.” ${d} ${M[m-1]} ${y}. ${url}`;
 document.getElementById('ctx').textContent=cite;
 const flash=(b,ok)=>{const t=b.textContent;b.textContent=ok;setTimeout(()=>b.textContent=t,2000)};
