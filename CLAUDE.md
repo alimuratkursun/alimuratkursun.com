@@ -14,7 +14,7 @@ Static site on GitHub Pages (custom domain in `CNAME`). Pushing to `main` publis
 - Co-authors are kept in the data (`authors`, `with`) for the CV but not shown on the site.
 - No meta notes or explanations aimed at visitors ("entries marked ↗…", "recordings are on…").
 - Contact profile links are icons only (Simple Icons paths, `fill="currentColor"`, with `aria-label` and `title`); no decorative icons elsewhere.
-- Every page includes `links.js`: links to other sites open in a new tab (`target="_blank" rel="noopener noreferrer"`). Internal links open in the same tab.
+- Every page includes `links.js`: links to other sites open in a new tab (`target="_blank" rel="noopener noreferrer"`). Internal links open in the same tab, and links to a section of the same page scroll there without adding `#…` to the address.
 
 ## Planned (agreed, not yet built)
 - Upcoming events: show future talks separately under "Upcoming" on /talks/ (and the home page).
