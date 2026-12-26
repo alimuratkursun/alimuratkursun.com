@@ -13,7 +13,7 @@ window.WRITING = [
  en:"A study of the Middle East as a regional society and of Türkiye's socialisation within it, developed from doctoral research at Aberystwyth University."},
 {date:'',type:'b',role:'editor',forthcoming:true,lang:'tr',outlet:'',
  title:'Türk Dünya Tahayyülü: Milliyetçi Muhafazakâr Entelijansiyada Uluslararası Fikri',
- titleEn:'Turkish Imaginations of the World: The Idea of the International in the Nationalist-Conservative Intelligentsia',
+ titleEn:'The Turkish World Imaginary: The Idea of the International among Nationalist-Conservative Intellectuals',
  en:'An edited volume on how the nationalist-conservative intelligentsia in Türkiye has imagined the world and international order.'},
 {date:'2026-12-07',type:'a',lang:'tr',outlet:'Ortadoğu Analiz 22(145)',
  title:'Bölgesel Sahiplenme ve Dönüşen Ortadoğu Düzeni',
