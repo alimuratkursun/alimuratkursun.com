@@ -18,7 +18,7 @@ window.TALKS = [
  en:'The Day After the War: Towards a New Security Architecture?'},
 {date:'2026-11-03',type:'panel',kind:'Panel (moderator)',venue:'Middle East: Order from Within, SETA',url:'https://www.youtube.com/watch?v=RxVZqtAzMFE',
  en:'The Makkah Agreement and the Future of Collective Defence'},
-{date:'2026-10-31',type:'paper',lang:'tr',venue:'Symposium on Conservative Futures: Continuity, Crisis and Reconstruction in Political Thought, BİSAV',
+{date:'2026-10-31',type:'paper',url:'https://www.bisav.org.tr/userfiles/yayinlar/e_kitap_371.pdf',lang:'tr',venue:'Symposium on Conservative Futures: Continuity, Crisis and Reconstruction in Political Thought, BİSAV',
  en:'Imagining the World beyond Western-Centrism: The Contributions of Turkish Nationalist-Conservatism to the Ontology of International Relations',
  tr:'Batı Merkezciliğin Ötesinde Bir Dünya Tahayyülü: Türk Milliyetçi-Muhafazakârlığının Uluslararası İlişkiler Ontolojisine Katkıları'},
 {date:'2026-04-06',type:'media',lang:'tr',venue:'TALKS podcast, Türkiye Araştırmaları Vakfı',url:'https://open.spotify.com/episode/1YbOeAgAcQdpAflGlMgyQG',
