@@ -67,6 +67,7 @@ header .w{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;min-height:6
 .abt h2{font-size:22px}
 .abt p{margin-top:10px;font-size:16px;color:var(--soft)}
 .abt a{display:inline-block;margin-top:10px;font-size:15px;font-weight:500;text-decoration:none}
+.notes li.hl,.body sup.hl{background:light-dark(#EEF2F7,#1E2733);transition:background .3s}
 .cite{margin-top:40px;padding:24px;background:var(--band);border:1px solid var(--line)}
 .cite h2{font-size:22px}
 .cite p{margin-top:10px;font-size:15px;color:var(--soft)}
@@ -109,10 +110,10 @@ header .w{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;min-height:6
 
 <div class="body">
 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Maecenas faucibus mollis interdum, sed posuere consectetur est at lobortis. Nullam quis risus eget urna mollis ornare vel eu leo.</p>
-<p>Vestibulum id ligula porta felis euismod semper. Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non metus auctor fringilla, et curabitur blandit tempus porttitor.<sup><a href="#n1" id="r1">1</a></sup> Aenean lacinia bibendum nulla sed consectetur, praesent commodo cursus magna vel scelerisque nisl.</p>
+<p>Vestibulum id ligula porta felis euismod semper. Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non metus auctor fringilla, et curabitur blandit tempus porttitor.<sup id="r1"><a href="#n1">1</a></sup> Aenean lacinia bibendum nulla sed consectetur, praesent commodo cursus magna vel scelerisque nisl.</p>
 <p>Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit. Etiam porta sem malesuada magna mollis euismod. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.</p>
 <h2>Etiam porta sem malesuada</h2>
-<p>Nulla vitae elit libero, a pharetra augue. Sed posuere consectetur est at lobortis. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus.<sup><a href="#n2" id="r2">2</a></sup></p>
+<p>Nulla vitae elit libero, a pharetra augue. Sed posuere consectetur est at lobortis. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus.<sup id="r2"><a href="#n2">2</a></sup></p>
 <blockquote>Cras justo odio, dapibus ac facilisis in, egestas eget quam; donec sed odio dui.</blockquote>
 <p>Maecenas sed diam eget risus varius blandit sit amet non magna. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Curabitur blandit tempus porttitor, donec sed odio dui.</p>
 <figure><div class="ph">Image, map or chart</div><figcaption>Lorem ipsum caption. Source: dolor sit amet.</figcaption></figure>
@@ -156,6 +157,7 @@ header .w{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;min-height:6
 <script src="../writing.js"></script>
 <script>
 {
+document.addEventListener('click',e=>{const a=e.target.closest('.body sup a, .notes a.up');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});t.classList.add('hl');setTimeout(()=>t.classList.remove('hl'),1600)});
 const hdr=document.getElementById('hdr'),tog=document.getElementById('tog');
 tog.addEventListener('click',()=>{const o=hdr.classList.toggle('open');tog.setAttribute('aria-expanded',o)});
 const art=document.getElementById('art'),title=document.getElementById('ttl').textContent.trim();

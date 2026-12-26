@@ -68,6 +68,7 @@ header .w{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;min-height:6
 .abt h2{font-size:22px}
 .abt p{margin-top:10px;font-size:16px;color:var(--soft)}
 .abt a{display:inline-block;margin-top:10px;font-size:15px;font-weight:500;text-decoration:none}
+.notes li.hl,.body sup.hl{background:light-dark(#EEF2F7,#1E2733);transition:background .3s}
 .cite{margin-top:40px;padding:24px;background:var(--band);border:1px solid var(--line)}
 .cite h2{font-size:22px}
 .cite p{margin-top:10px;font-size:15px;color:var(--soft)}
@@ -110,12 +111,12 @@ header .w{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;min-height:6
 
 <div class="body">
 <p>This page is the template for pieces published directly on the site. The body is set in a serif at a comfortable reading size, with a line length of about seventy characters so that long analysis stays easy to follow on a laptop and on a phone. Paragraphs are separated by space rather than indentation, in the same plain manner as the rest of the site.</p>
-<p>References can appear as numbered notes, which keeps the text clean while still allowing the kind of sourcing an academic reader expects.<sup><a href="#n1" id="r1">1</a></sup> Each number links to the note at the end, and each note links back to its place in the text.</p>
+<p>References can appear as numbered notes, which keeps the text clean while still allowing the kind of sourcing an academic reader expects.<sup id="r1"><a href="#n1">1</a></sup> Each number links to the note at the end, and each note links back to its place in the text.</p>
 
 <h2>A subheading for the second section</h2>
 <p>Subheadings carry the same short navy bar used across the site, so the article reads as part of the same family as the homepage and the publications list. They are meant for pieces of a thousand words or more; shorter commentary can run without them.</p>
 <blockquote>A pull quote can lift one sentence of the argument out of the text when a piece needs a visual pause.</blockquote>
-<p>Where a piece needs a map, a chart or a photograph, it sits in the column with a short caption and a source line below it.<sup><a href="#n2" id="r2">2</a></sup></p>
+<p>Where a piece needs a map, a chart or a photograph, it sits in the column with a short caption and a source line below it.<sup id="r2"><a href="#n2">2</a></sup></p>
 <figure><div class="ph">Image, map or chart</div><figcaption>Caption describing the figure. Source: name of the source.</figcaption></figure>
 <p>The closing paragraph ends the argument. Below it come the notes, a ready-made citation for readers who want to reference the piece, and links to other recent writing.</p>
 </div>
@@ -155,6 +156,7 @@ header .w{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;min-height:6
 <script src="../writing.js"></script>
 <script>
 {
+document.addEventListener('click',e=>{const a=e.target.closest('.body sup a, .notes a.up');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});t.classList.add('hl');setTimeout(()=>t.classList.remove('hl'),1600)});
 const hdr=document.getElementById('hdr'),tog=document.getElementById('tog');
 tog.addEventListener('click',()=>{const o=hdr.classList.toggle('open');tog.setAttribute('aria-expanded',o)});
 const art=document.getElementById('art'),title=document.getElementById('ttl').textContent.trim();
