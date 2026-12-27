@@ -16,10 +16,15 @@ const pdfName = `${C.short.replace(/[^A-Za-z0-9]+/g, '-')}-Syllabus-${C.term.rep
 /* ---------- shared content blocks ---------- */
 const infoRows = C.info.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${k === 'E-mail' ? `<a href="mailto:${esc(v)}">${esc(v)}</a>` : esc(v)}</dd></div>`).join('');
 const desc = C.description.map(p => `<p>${rich(p)}</p>`).join('\n');
-const approach = `<p>${rich(C.approach.intro)}</p><ul class="tk">${C.approach.items.map(([k, v]) => `<li><b>${esc(k)}:</b> ${rich(v)}</li>`).join('')}</ul><p>${rich(C.approach.outro)}</p>`;
-const books = C.books.map(b => `<p class="bk">${rich(b.text)}</p>`).join('') + (C.readingNote ? `<p class="mute">${rich(C.readingNote)}</p>` : '');
-const assess = `<p>${rich(C.assessment.intro)}</p><dl class="as">${C.assessment.items.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${rich(v)}</dd></div>`).join('')}</dl>`;
-const weeks = `<table class="wk"><thead><tr><th>Week</th><th>Date</th><th>Topic</th><th>Reading</th></tr></thead><tbody>${C.weeks.map(([n, d, t, r]) => `<tr${n ? '' : ' class="ex"'}><td>${esc(n)}</td><td>${day(d)}</td><td>${n ? esc(t) : `<b>${esc(t)}</b>`}</td><td>${esc(r)}</td></tr>`).join('')}</tbody></table>`;
+const approach = C.approach ? `<p>${rich(C.approach.intro)}</p><ul class="tk">${C.approach.items.map(([k, v]) => `<li><b>${esc(k)}:</b> ${rich(v)}</li>`).join('')}</ul><p>${rich(C.approach.outro)}</p>` : '';
+const books = C.books ? C.books.map(b => `<p class="bk">${rich(b.text)}</p>`).join('') + (C.readingNote ? `<p class="mute">${rich(C.readingNote)}</p>` : '') : '';
+const assess = `${C.assessment.intro ? `<p>${rich(C.assessment.intro)}</p>` : ''}<dl class="as">${C.assessment.items.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${rich(v)}</dd></div>`).join('')}</dl>`;
+const policies = C.policies ? `<h2>${esc(C.policies.title)}</h2><p>${rich(C.policies.text)}</p>` : '';
+const yr = C.weeks.some(w => (w.date || w[1]).slice(0, 4) !== (C.weeks[0].date || C.weeks[0][1]).slice(0, 4));
+const dayY = d => yr ? `${day(d)} ${d.slice(0, 4)}` : day(d);
+const weeks = Array.isArray(C.weeks[0])
+  ? `<table class="wk"><thead><tr><th>Week</th><th>Date</th><th>Topic</th><th>Reading</th></tr></thead><tbody>${C.weeks.map(([n, d, t, r]) => `<tr${n ? '' : ' class="ex"'}><td>${esc(n)}</td><td>${day(d)}</td><td>${n ? esc(t) : `<b>${esc(t)}</b>`}</td><td>${esc(r)}</td></tr>`).join('')}</tbody></table>`
+  : `<div class="wl">${C.weeks.map(w => `<div class="wi${w.n ? '' : ' ex'}${w.note ? ' off' : ''}"><div class="wn">${w.n ? `Week ${esc(w.n)}` : ''}<span>${dayY(w.date)}</span></div><div class="wb"><h3>${esc(w.topic)}${w.note ? ` <em>${esc(w.note)}</em>` : ''}</h3>${w.due ? `<p class="due">Due: ${esc(w.due)}</p>` : ''}${w.readings ? `<ul class="rd">${w.readings.map(r => `<li>${r}</li>`).join('')}</ul>` : ''}</div></div>`).join('')}</div>`;
 
 /* ---------- web page ---------- */
 const shell = fs.readFileSync(path.join(root, 'talks', 'index.html'), 'utf8');
@@ -52,7 +57,13 @@ head = head.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
 .wk{width:100%;border-collapse:collapse;font-size:15px}.wk th{text-align:left;font-size:13px;font-weight:500;color:var(--mute);padding:8px 10px;border-bottom:1px solid var(--ink)}
 .wk td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}.wk td:first-child{width:52px;color:var(--mute)}.wk td:nth-child(2){width:80px;white-space:nowrap}.wk td:last-child{width:170px;color:var(--soft)}
 .wk tr.ex td{background:var(--band)}
-@media(max-width:760px){.ci{grid-template-columns:1fr 1fr}.wk td:last-child,.wk th:last-child{display:none}.as div{grid-template-columns:1fr;gap:2px}}
+.wl{border-top:1px solid var(--ink)}.wi{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.wn{font-size:14px;font-weight:500}.wn span{display:block;font-weight:400;color:var(--mute)}
+.wi h3{margin:0;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:20px;line-height:1.3}.wi h3 em{font-family:'IBM Plex Sans',sans-serif;font-style:normal;font-size:13px;font-weight:500;color:var(--mute);border:1px solid var(--line);padding:1px 7px;margin-left:6px;vertical-align:3px}
+.wi.ex{background:var(--band);padding-inline:12px;margin-inline:-12px}.wi.off h3{color:var(--mute)}
+.due{margin-top:6px;font-size:14px;font-weight:500;color:var(--acc)}
+.rd{margin:8px 0 0;padding-left:18px;font-size:15px;color:var(--soft)}.rd li+li{margin-top:5px}.rd a{color:var(--acc)}
+@media(max-width:760px){.wi{grid-template-columns:1fr;gap:6px}.wn span{display:inline;margin-left:8px}.ci{grid-template-columns:1fr 1fr}.wk td:last-child,.wk th:last-child{display:none}.as div{grid-template-columns:1fr;gap:2px}}
 </style>`);
 const page = `${head}<main class="w sy">
 <p class="kick"><b>Syllabus</b> · ${esc(C.level)} · ${esc(C.term)}</p>
@@ -62,14 +73,13 @@ const page = `${head}<main class="w sy">
 <dl class="ci">${infoRows}</dl>
 <h2>Course description</h2>
 ${desc}
-<h2>Approach</h2>
-${approach}
-<h2>Course book</h2>
-${books}
+${approach ? `<h2>Approach</h2>\n${approach}` : ''}
+${books ? `<h2>Course book</h2>\n${books}` : ''}
 <h2>Weekly schedule</h2>
 ${weeks}
 <h2>Assessment</h2>
 ${assess}
+${policies}
 </main>${tail}`;
 fs.writeFileSync(path.join(dir, 'index.html'), page);
 
@@ -91,14 +101,21 @@ p{margin:0}p+p{margin-top:5pt}.mute{color:#555A60;font-size:8.6pt;margin-top:4pt
 .wk{width:100%;border-collapse:collapse;font-size:8.8pt}.wk th{text-align:left;font-weight:500;color:#555A60;font-size:7.8pt;padding:3pt 5pt;border-bottom:.8pt solid #1B1B1B}
 .wk td{padding:4pt 5pt;border-bottom:.5pt solid #E3E3E0;vertical-align:top}.wk tr{break-inside:avoid}.wk td:first-child{width:11mm;color:#555A60}.wk td:nth-child(2){width:15mm}.wk td:last-child{width:34mm;color:#33373C}
 .wk tr.ex td{background:#F6F6F4}
+.wl{border-top:.8pt solid #1B1B1B}.wi{display:grid;grid-template-columns:22mm 1fr;gap:4mm;padding:5pt 0;border-bottom:.5pt solid #E3E3E0;break-inside:avoid}
+.wn{font-weight:500;font-size:8.8pt}.wn span{display:block;font-weight:400;color:#555A60}
+.wi h3{margin:0;font:500 10.5pt/1.3 'Newsreader',serif}.wi h3 em{font:500 7.5pt 'IBM Plex Sans',sans-serif;font-style:normal;color:#555A60;border:.5pt solid #C9C9C5;padding:0 4pt;margin-left:4pt}
+.wi.ex{background:#F6F6F4;padding-inline:4pt;margin-inline:-4pt}.wi.off h3{color:#555A60}
+.due{margin-top:2pt;font-size:8.6pt;font-weight:500;color:#1E3A5F}
+.rd{margin:3pt 0 0;padding-left:12pt;font-size:8.6pt;color:#33373C}.rd li+li{margin-top:2pt}.rd a{color:#1E3A5F}
 </style></head><body>
 <div class="hd"><div class="k"><b>Syllabus</b> · ${esc(C.level)} · ${esc(C.term)}</div><h1>${esc(C.title)}</h1><div class="dept">${esc(C.department)}</div>
 <dl class="ci">${infoRows}</dl></div>
 <h2>Course description</h2>${desc}
-<h2>Approach</h2>${approach}
-<h2>Course book</h2>${books}
+${approach ? `<h2>Approach</h2>${approach}` : ''}
+${books ? `<h2>Course book</h2>${books}` : ''}
 <h2>Weekly schedule</h2>${weeks}
 <h2>Assessment</h2>${assess}
+${policies}
 </body></html>`;
 (async () => {
   const tmp = path.join(require('os').tmpdir(), `syllabus-${slug}.html`);

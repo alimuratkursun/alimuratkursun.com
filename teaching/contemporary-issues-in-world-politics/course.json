@@ -1,0 +1,70 @@
+{
+  "slug": "contemporary-issues-in-world-politics",
+  "title": "Contemporary Issues in World Politics",
+  "short": "Contemporary Issues in World Politics",
+  "level": "Undergraduate (fourth year, elective)",
+  "term": "Fall 2026",
+  "language": "English",
+  "department": "Department of International Relations, Marmara University",
+  "info": [
+    ["Instructor", "Dr. Ali Murat Kurşun"],
+    ["E-mail", "akursun@marmara.edu.tr"],
+    ["Course time", "Wednesday, 14.00"],
+    ["Classroom", "138"],
+    ["Office", "104"],
+    ["Office hours", "Thursday, 10.00–12.00 (by appointment)"]
+  ],
+  "description": [
+    "This course examines the major issues of contemporary world politics from a critical perspective. Rather than taking the Western experience as the universal standard, it reads today’s crises against the long history of the modern international order since 1648 and asks how that order looks from outside the West.",
+    "Each week takes up a concrete case, from Gaza and Russia’s resurgence in Syria and Ukraine to the crisis of international organisations, climate injustice, migration and the Gulf security order, and connects it to wider questions of hypocrisy, double standards and unequal responsibility in international society. The aim is to help students see non-Western realities on their own terms and to think about world politics as a connected whole."
+  ],
+  "assessment": {
+    "items": [
+      ["Midterm exam", "40%"],
+      ["Final exam", "30%"],
+      ["Presentation and participation", "30%"]
+    ]
+  },
+  "policies": {
+    "title": "Attendance and academic integrity",
+    "text": "Students are expected to attend all classes. Attendance will be documented. Plagiarism, including malicious use of AI tools, will not be tolerated."
+  },
+  "weeks": [
+    {"n": "1", "date": "2026-09-30", "topic": "Introduction"},
+    {"n": "2", "date": "2026-10-07", "topic": "The Background of the “Contemporary”: From 1648 to Today", "readings": [
+      "Paul Kennedy, “The Rise of the Western World”, in <i>The Rise and Fall of the Great Powers</i>.",
+      "Alexander Anievas and Kerem Nişancıoğlu, <a href=\"https://doi.org/10.1017/S0010417516000608\">“How Did the West Usurp the Rest? Origins of the Great Divergence over the Longue Durée”</a>, <i>Comparative Studies in Society and History</i> 59(1), 2017: 34–67."
+    ]},
+    {"n": "3", "date": "2026-10-14", "topic": "Western/European Hypocrisy in International Society", "readings": [
+      "<a href=\"https://www.jstor.org/stable/44822219\">JSTOR article (stable/44822219)</a>",
+      "<a href=\"https://www.jstor.org/stable/44822207\">JSTOR article (stable/44822207)</a>",
+      "Matias Spektor, <a href=\"https://www.researchgate.net/profile/Matias-Spektor/publication/372505067_The_Upside_of_Western_Hypocrisy_How_the_Global_South_Can_Push_America_to_Do_Better/links/64bad751b9ed6874a537bcbc/The-Upside-of-Western-Hypocrisy-How-the-Global-South-Can-Push-America-to-Do-Better.pdf\">“The Upside of Western Hypocrisy: How the Global South Can Push America to Do Better”</a>.",
+      "<a href=\"https://quod.lib.umich.edu/cgi/t/text/idx/h/humfig/11217607.0004.202/--explaining-american-hypocrisy?rgn=main;view=fulltext\">“Explaining American Hypocrisy”</a>."
+    ]},
+    {"n": "4", "date": "2026-11-04", "topic": "Gaza Genocide", "due": "Research question submission", "readings": [
+      "<a href=\"https://brill.com/view/journals/gr2p/aop/article-10.1163-1875984X-20250014/article-10.1163-1875984X-20250014.xml\"><i>Global Responsibility to Protect</i> article (Brill)</a>.",
+      "Al-Haq, <a href=\"https://www.alhaq.org/cached_uploads/download/2025/07/23/draft-statement-complicity-in-genocide-through-the-failure-to-enforce-international-law-and-to-protect-palestinians-v2-1753278290.pdf\">“Complicity in Genocide through the Failure to Enforce International Law and to Protect Palestinians”</a> (draft statement).",
+      "United Nations, <a href=\"https://docs.un.org/en/A/79/384\">“Genocide as Colonial Erasure”</a>, UN Doc. A/79/384.",
+      "<a href=\"https://www.tandfonline.com/doi/full/10.1080/14623528.2025.2547445\"><i>Journal of Genocide Research</i> article (2025)</a>."
+    ]},
+    {"n": "6", "date": "2026-11-11", "topic": "Russian Resurgence in Syria and Ukraine", "readings": [
+      "Ayşe Zarakol, “The Enigmatic Enemy: Russia”, in <i>After Defeat: How the East Learned to Live with the West</i>, Cambridge University Press."
+    ]},
+    {"n": "", "date": "2026-11-18", "topic": "Midterm exam"},
+    {"n": "7", "date": "2026-11-25", "topic": "Failed International Organisations", "readings": [
+      "Eglantine Staunton, <a href=\"https://www.bisa.ac.uk/articles/emerging-norms-and-international-change-responsibility-not-veto-and-its-impact-security\">“Emerging Norms and International Change: The Responsibility Not to Veto and Its Impact on the Security Council”</a>, <i>Review of International Studies</i> (2025).",
+      "Berdal Aral, <a href=\"https://www.insightturkey.com/ir/the-world-is-bigger-than-five-a-salutary-manifesto-of-turkeys-new-international-outlook\">“‘The World Is Bigger than Five’: A Salutary Manifesto of Turkey’s New International Outlook”</a>, <i>Insight Turkey</i>.",
+      "Lina Lorenzoni-Escobar and Kevin Crow, <a href=\"https://www.socialeurope.eu/international-laws-crisis-of-faith-double-standards-from-north-to-south\">“International Law’s Crisis of Faith: Double Standards from North to South”</a>, <i>Social Europe</i> (11 March 2026)."
+    ]},
+    {"n": "8", "date": "2026-12-02", "topic": "Climate Injustice", "readings": [
+      "Maria Backhouse, Jakob Graf and Anna Landherr, <a href=\"https://journals.sagepub.com/doi/full/10.1177/00380261251391002\">“The Coloniality of Green Transformation: Decarbonisation and Extractivism in South America”</a>, <i>The Sociological Review</i> (2025).",
+      "Farhana Sultana, <a href=\"https://doi.org/10.1016/j.polgeo.2022.102638\">“The Unbearable Heaviness of Climate Coloniality”</a>, <i>Political Geography</i> 99 (2022).",
+      "Ishtiaq Ahmad, <a href=\"https://www.thefridaytimes.com/24-Nov-2026/cop31-global-south-demands-climate-justice-charity\">“After COP31: The Global South Demands Climate Justice, Not Charity”</a>, <i>The Friday Times</i> (24 November 2026)."
+    ]},
+    {"n": "9", "date": "2026-12-09", "topic": "Migration, Borders and “Global Apartheid”", "due": "Abstract and annotated bibliography submission"},
+    {"n": "10", "date": "2026-12-16", "topic": "The Future of Deterrence", "note": "Not held"},
+    {"n": "11", "date": "2026-12-23", "topic": "The Iran War, Hormuz and the Gulf Security Order"},
+    {"n": "12", "date": "2026-12-30", "topic": "Presentations and Discussion"},
+    {"n": "13", "date": "2027-01-06", "topic": "Presentations and Discussion"}
+  ]
+}
