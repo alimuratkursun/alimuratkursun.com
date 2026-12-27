@@ -7,12 +7,30 @@
   "language": "English",
   "department": "Department of International Relations, Marmara University",
   "info": [
-    ["Instructor", "Dr. Ali Murat Kurşun"],
-    ["E-mail", "akursun@marmara.edu.tr"],
-    ["Course time", "Wednesday, 08.30"],
-    ["Classroom", "138"],
-    ["Office", "104"],
-    ["Office hours", "Thursday, 10.00–12.00 (by appointment)"]
+    [
+      "Instructor",
+      "Dr. Ali Murat Kurşun"
+    ],
+    [
+      "E-mail",
+      "akursun@marmara.edu.tr"
+    ],
+    [
+      "Course time",
+      "Wednesday, 08.30"
+    ],
+    [
+      "Classroom",
+      "138"
+    ],
+    [
+      "Office",
+      "104"
+    ],
+    [
+      "Office hours",
+      "Thursday, 10.00–12.00 (by appointment)"
+    ]
   ],
   "description": [
     "The aim of this course is to present a world history from the perspective of International Relations. Although the discipline of International Relations is considered to have originated in 1919, the practice itself has a history spanning 5,000 years, dating back to the Sumerians. Despite this fact, the discipline tends to focus on the 17th century as the foundation of the modern world, overlooking its extensive past. This approach provides us with a world history that is predominantly centred on Europe/the West.",
@@ -22,39 +40,131 @@
   "approach": {
     "intro": "The outline follows the logic of the course book. After the introductory weeks, each era is read through the same analytical toolkit, so the key IR concepts recur in different historical settings:",
     "items": [
-      ["Units", "who the actors are (bands, chiefdoms, city-states, empires, nomadic peoples, modern states)."],
-      ["Interaction capacity", "how far and how intensely units can reach each other (transport, communication, shared norms and institutions)."],
-      ["Process", "what units do to each other (fighting, trading, negotiating, identifying with one another)."],
-      ["Structure", "how the system is arranged (anarchy or hierarchy, distribution of power, differentiation of units)."]
+      [
+        "Units",
+        "who the actors are (bands, chiefdoms, city-states, empires, nomadic peoples, modern states)."
+      ],
+      [
+        "Interaction capacity",
+        "how far and how intensely units can reach each other (transport, communication, shared norms and institutions)."
+      ],
+      [
+        "Process",
+        "what units do to each other (fighting, trading, negotiating, identifying with one another)."
+      ],
+      [
+        "Structure",
+        "how the system is arranged (anarchy or hierarchy, distribution of power, differentiation of units)."
+      ]
     ],
     "outro": "The three eras: pre-international systems (Weeks 3–4), ancient and classical international systems (Weeks 5–8), and the modern international system (Weeks 9–12), followed by the question of a postmodern system (Week 13)."
   },
   "books": [
-    {"text": "Buzan, Barry, and Richard Little. 2000. <i>International Systems in World History: Remaking the Study of International Relations</i>. Oxford University Press.", "note": "Course book"}
+    {
+      "text": "Buzan, Barry, and Richard Little. 2000. <i>International Systems in World History: Remaking the Study of International Relations</i>. Oxford University Press.",
+      "note": "Course book"
+    }
   ],
   "readingNote": "Please read the relevant chapters before class. Further suggested readings are available in the course folder.",
   "assessment": {
     "intro": "All students are required to attend each class session and come prepared to participate actively in discussions. Attendance is mandatory. Active participation will be viewed favourably in student evaluations.",
     "items": [
-      ["Midterm exam", "40%"],
-      ["Final exam", "60%"],
-      ["Bonus", "Quizzes, and a Multi-Era Field Trip Assignment (visiting three sites representing three distinct eras)"]
+      [
+        "Midterm exam",
+        "40%"
+      ],
+      [
+        "Final exam",
+        "60%"
+      ],
+      [
+        "Bonus",
+        "Quizzes, and a Multi-Era Field Trip Assignment (visiting three sites representing three distinct eras)"
+      ]
     ]
   },
   "weeks": [
-    ["1", "2026-09-30", "Introduction", "—"],
-    ["2", "2026-10-07", "Why Do We Study “World History” in IR?", "ch. 1–4, pp. 15–90"],
-    ["3", "2026-10-14", "Pre-“International” Systems", "ch. 6, pp. 111–134"],
-    ["4", "2026-10-21", "From Pre-International to International Systems", "ch. 7, pp. 134–160"],
-    ["5", "2026-10-28", "The Main Actors of the Ancient and Classical World: City-States, Empires and Barbarians", "ch. 8, pp. 167–190"],
-    ["6", "2026-11-04", "Interaction Capacity in Ancient and Classical International Systems", "ch. 9, pp. 190–216"],
-    ["7", "2026-11-11", "Process in Ancient and Classical International Systems", "ch. 10, pp. 216–228"],
-    ["", "2026-11-18", "Midterm exam", ""],
-    ["8", "2026-11-25", "Structure in Ancient and Classical International Systems", "ch. 11, pp. 228–239"],
-    ["9", "2026-12-02", "Europe, the “State” and the Modern International System", "ch. 12, pp. 241–276"],
-    ["10", "2026-12-09", "Interaction Capacity in the Modern International System", "ch. 13, pp. 276–300"],
-    ["11", "2026-12-16", "Process in the Modern International System", "ch. 14, pp. 300–330"],
-    ["12", "2026-12-23", "Structure in the Modern International System", "ch. 15, pp. 330–344"],
-    ["13", "2026-12-30", "A Postmodern International System? and Wrap-Up", "ch. 16, pp. 349–369"]
+    {
+      "n": "1",
+      "date": "2026-09-30",
+      "topic": "Introduction"
+    },
+    {
+      "n": "2",
+      "date": "2026-10-07",
+      "topic": "Why Do We Study “World History” in IR?",
+      "reading": "Buzan and Little, ch. 1–4, pp. 15–90"
+    },
+    {
+      "n": "3",
+      "date": "2026-10-14",
+      "topic": "Pre-“International” Systems",
+      "reading": "Buzan and Little, ch. 6, pp. 111–134"
+    },
+    {
+      "n": "4",
+      "date": "2026-10-21",
+      "topic": "From Pre-International to International Systems",
+      "reading": "Buzan and Little, ch. 7, pp. 134–160"
+    },
+    {
+      "n": "5",
+      "date": "2026-10-28",
+      "topic": "The Main Actors of the Ancient and Classical World: City-States, Empires and Barbarians",
+      "reading": "Buzan and Little, ch. 8, pp. 167–190"
+    },
+    {
+      "n": "6",
+      "date": "2026-11-04",
+      "topic": "Interaction Capacity in Ancient and Classical International Systems",
+      "reading": "Buzan and Little, ch. 9, pp. 190–216"
+    },
+    {
+      "n": "7",
+      "date": "2026-11-11",
+      "topic": "Process in Ancient and Classical International Systems",
+      "reading": "Buzan and Little, ch. 10, pp. 216–228"
+    },
+    {
+      "n": "",
+      "date": "2026-11-18",
+      "topic": "Midterm exam"
+    },
+    {
+      "n": "8",
+      "date": "2026-11-25",
+      "topic": "Structure in Ancient and Classical International Systems",
+      "reading": "Buzan and Little, ch. 11, pp. 228–239"
+    },
+    {
+      "n": "9",
+      "date": "2026-12-02",
+      "topic": "Europe, the “State” and the Modern International System",
+      "reading": "Buzan and Little, ch. 12, pp. 241–276"
+    },
+    {
+      "n": "10",
+      "date": "2026-12-09",
+      "topic": "Interaction Capacity in the Modern International System",
+      "reading": "Buzan and Little, ch. 13, pp. 276–300"
+    },
+    {
+      "n": "11",
+      "date": "2026-12-16",
+      "topic": "Process in the Modern International System",
+      "reading": "Buzan and Little, ch. 14, pp. 300–330"
+    },
+    {
+      "n": "12",
+      "date": "2026-12-23",
+      "topic": "Structure in the Modern International System",
+      "reading": "Buzan and Little, ch. 15, pp. 330–344"
+    },
+    {
+      "n": "13",
+      "date": "2026-12-30",
+      "topic": "A Postmodern International System? and Wrap-Up",
+      "reading": "Buzan and Little, ch. 16, pp. 349–369"
+    }
   ]
 }
