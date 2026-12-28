@@ -19,6 +19,9 @@ const desc = C.description.map(p => `<p>${rich(p)}</p>`).join('\n');
 const approach = C.approach ? `<p>${rich(C.approach.intro)}</p><ul class="tk">${C.approach.items.map(([k, v]) => `<li><b>${esc(k)}:</b> ${rich(v)}</li>`).join('')}</ul><p>${rich(C.approach.outro)}</p>` : '';
 const books = C.books ? C.books.map(b => `<p class="bk">${rich(b.text)}</p>`).join('') + (C.readingNote ? `<p class="mute">${rich(C.readingNote)}</p>` : '') : '';
 const assess = `${C.assessment.intro ? `<p>${rich(C.assessment.intro)}</p>` : ''}<dl class="as">${C.assessment.items.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${rich(v)}</dd></div>`).join('')}</dl>`;
+const longDay = d => { const [y, m, dd] = d.split('-').map(Number); return `${dd} ${['January','February','March','April','May','June','July','August','September','October','November','December'][m - 1]} ${y}`; };
+const updated = C.updated ? `<p class="upd">Last updated ${longDay(C.updated)}</p>` : '';
+const notices = (C.notices || []).length ? `<div class="nt">${C.notices.map(n => `<p><b>${day(n.date)}</b> ${rich(n.text)}</p>`).join('')}</div>` : '';
 const policies = C.policies ? `<h2>${esc(C.policies.title)}</h2><p>${rich(C.policies.text)}</p>` : '';
 const yr = C.weeks.some(w => (w.date || w[1]).slice(0, 4) !== (C.weeks[0].date || C.weeks[0][1]).slice(0, 4));
 const dayY = d => `${day(d)} ${d.slice(0, 4)}`;
@@ -31,7 +34,7 @@ const shell = fs.readFileSync(path.join(root, 'talks', 'index.html'), 'utf8');
 let head = shell.slice(0, shell.indexOf('<main'));
 const tail = `\n<script>{const hdr=document.getElementById('hdr'),tog=document.getElementById('tog');if(tog)tog.addEventListener('click',()=>{const o=hdr.classList.toggle('open');tog.setAttribute('aria-expanded',o)})}</script>\n</body>\n</html>\n`;
 const fix = s => s.replace(/(href|src)="\.\.\//g, '$1="../../').replace(/ aria-current="page"/g, '');
-head = fix(head);
+head = fix(head).replace('<a href="../../teaching/">Teaching</a>', '<a href="../../teaching/" aria-current="page">Teaching</a>');
 const title = `${C.short} · Syllabus · Ali Murat Kurşun`;
 const descMeta = `Syllabus for ${C.title}, ${C.level.toLowerCase()} course taught by Ali Murat Kurşun at Marmara University, ${C.term}.`;
 head = head.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
@@ -45,7 +48,7 @@ head = head.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
 .sy .kick{font-size:14px;color:var(--mute);letter-spacing:.02em}.sy .kick b{font-weight:500;color:var(--acc)}
 .sy h1{margin-top:10px;font-size:clamp(34px,5vw,48px);line-height:1.1}
 .sy .dept{margin-top:10px;color:var(--soft)}
-.sy .dl{margin-top:22px}.sy .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;font-size:14px;font-weight:500;text-decoration:none;background:var(--acc);color:var(--on);border:1px solid var(--acc)}.sy .btn:hover{opacity:.9}
+.sy .dl{margin-top:22px}.nt{margin-top:22px;padding:14px 18px;border-left:3px solid var(--acc);background:var(--band);font-size:15px}.nt p+p{margin-top:6px}.nt b{font-weight:500;margin-right:6px}.upd{margin-top:48px;font-size:13px;color:var(--mute)}.sy .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;font-size:14px;font-weight:500;text-decoration:none;background:var(--acc);color:var(--on);border:1px solid var(--acc)}.sy .btn:hover{opacity:.9}
 .sy h2{margin-top:44px;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:26px;line-height:1.2}.sy h2::before{content:"";display:block;width:32px;height:2px;background:var(--acc);margin-bottom:14px}
 .sy h2+p,.sy h2+ul,.sy h2+dl,.sy h2+table{margin-top:14px}
 .sy p+p{margin-top:12px}.sy .mute{color:var(--mute);font-size:15px;margin-top:10px}
@@ -69,6 +72,7 @@ const page = `${head}<main class="w sy">
 <p class="kick"><b>Syllabus</b> · ${esc(C.level)} · ${esc(C.term)}</p>
 <h1>${esc(C.title)}</h1>
 <p class="dept">${esc(C.department)}</p>
+${notices}
 <div class="dl"><a class="btn" href="${pdfName}" download>Download syllabus (PDF)</a></div>
 <dl class="ci">${infoRows}</dl>
 <h2>Course description</h2>
@@ -80,8 +84,45 @@ ${weeks}
 <h2>Assessment</h2>
 ${assess}
 ${policies}
+${updated}
 </main>${tail}`;
 fs.writeFileSync(path.join(dir, 'index.html'), page);
+
+/* ---------- teaching index ---------- */
+{
+  const all = fs.readdirSync(path.join(root, 'teaching')).filter(d => fs.existsSync(path.join(root, 'teaching', d, 'course.json')))
+    .map(d => JSON.parse(fs.readFileSync(path.join(root, 'teaching', d, 'course.json'), 'utf8')));
+  const groups = JSON.parse(fs.readFileSync(path.join(root, 'teaching', 'courses.json'), 'utf8'));
+  const pdfOf = c => `${c.short.replace(/[^A-Za-z0-9]+/g, '-')}-Syllabus-${c.term.replace(/\s+/g, '-')}.pdf`;
+  const item = name => {
+    const c = all.find(x => x.title === name);
+    if (!c) return `<li class="tc"><h3>${esc(name)}</h3></li>`;
+    const first = c.description[0].split(/(?<=\.)\s/)[0];
+    return `<li class="tc"><h3><a href="${c.slug}/">${esc(c.title)}</a></h3><p class="tm">${esc(c.level)} · ${esc(c.term)}</p><p>${rich(first)}</p><p class="tl"><a href="${c.slug}/">Syllabus →</a><a href="${c.slug}/${pdfOf(c)}" download>PDF</a></p></li>`;
+  };
+  let ih = fs.readFileSync(path.join(root, 'talks', 'index.html'), 'utf8');
+  ih = ih.slice(0, ih.indexOf('<main')).replace(/(href|src)="\.\.\//g, '$1="../').replace(/ aria-current="page"/g, '').replace('<a href="../teaching/">Teaching</a>', '<a href="../teaching/" aria-current="page">Teaching</a>');
+  const td = 'Courses taught by Ali Murat Kurşun at the Department of International Relations, Marmara University, with syllabi and reading lists.';
+  ih = ih.replace(/<title>[^<]*<\/title>/, '<title>Teaching · Ali Murat Kurşun</title>')
+    .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${td}">`)
+    .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="Teaching · Ali Murat Kurşun">')
+    .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${td}">`)
+    .replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="https://alimuratkursun.com/teaching/">')
+    .replace(/<meta property="og:url" content="[^"]*">/, '<meta property="og:url" content="https://alimuratkursun.com/teaching/">')
+    .replace('</style>', `
+.th{max-width:860px;padding-block:clamp(36px,5vw,56px) 80px}.th h1{font-size:clamp(34px,5vw,48px);line-height:1.1}.th .lead{margin-top:12px;color:var(--soft)}
+.th h2{margin:44px 0 0;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:26px}.th h2::before{content:"";display:block;width:32px;height:2px;background:var(--acc);margin-bottom:14px}
+.th .pg{margin-top:4px;font-size:14px;color:var(--mute)}.th ul{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--ink)}
+.tc{padding:16px 0;border-bottom:1px solid var(--line)}.tc h3{margin:0;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:21px;line-height:1.3}.tc h3 a{color:inherit;text-decoration:none}.tc h3 a:hover{color:var(--acc)}
+.tc .tm{margin-top:3px;font-size:14px;color:var(--mute)}.tc p+p{margin-top:6px}.tc p{font-size:15px;color:var(--soft)}.tc .tl{display:flex;gap:18px;font-size:14px;font-weight:500}.tc .tl a{color:var(--acc)}
+</style>`);
+  const tpage = `${ih}<main class="w th">
+<h1>Teaching</h1>
+<p class="lead">Courses taught at the Department of International Relations, Marmara University.</p>
+${groups.map(g => `<h2>${esc(g.level)}</h2><p class="pg">${esc(g.programme)}</p><ul>${g.courses.map(item).join('')}</ul>`).join('\n')}
+</main>${tail}`;
+  fs.writeFileSync(path.join(root, 'teaching', 'index.html'), tpage);
+}
 
 /* ---------- syllabus PDF ---------- */
 const pdfHtml = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${esc(C.title)} · Syllabus</title>
@@ -101,6 +142,7 @@ p{margin:0}p+p{margin-top:5pt}.mute{color:#555A60;font-size:8.6pt;margin-top:4pt
 .wk{width:100%;border-collapse:collapse;font-size:8.8pt}.wk th{text-align:left;font-weight:500;color:#555A60;font-size:7.8pt;padding:3pt 5pt;border-bottom:.8pt solid #1B1B1B}
 .wk td{padding:4pt 5pt;border-bottom:.5pt solid #E3E3E0;vertical-align:top}.wk tr{break-inside:avoid}.wk td:first-child{width:11mm;color:#555A60}.wk td:nth-child(2){width:15mm}.wk td:last-child{width:34mm;color:#33373C}
 .wk tr.ex td{background:#F6F6F4}
+.nt{margin-top:8pt;padding:5pt 8pt;border-left:2pt solid #1E3A5F;background:#F6F6F4}.nt b{font-weight:500;margin-right:4pt}.upd{margin-top:14pt;font-size:7.8pt;color:#555A60}
 .wl{border-top:.8pt solid #1B1B1B}.wi{display:grid;grid-template-columns:22mm 1fr;gap:4mm;padding:5pt 0;border-bottom:.5pt solid #E3E3E0;break-inside:avoid}
 .wn{font-weight:500;font-size:8.8pt}.wn span{display:block;font-weight:400;color:#555A60}
 .wi h3{margin:0;font:500 10.5pt/1.3 'Newsreader',serif}.wi h3 em{font:500 7.5pt 'IBM Plex Sans',sans-serif;font-style:normal;color:#555A60;border:.5pt solid #C9C9C5;padding:0 4pt;margin-left:4pt}
@@ -109,13 +151,14 @@ p{margin:0}p+p{margin-top:5pt}.mute{color:#555A60;font-size:8.6pt;margin-top:4pt
 .rd{margin:3pt 0 0;padding-left:12pt;font-size:8.6pt;color:#33373C}.rd li+li{margin-top:2pt}.rd a{color:#1E3A5F}
 </style></head><body>
 <div class="hd"><div class="k"><b>Syllabus</b> · ${esc(C.level)} · ${esc(C.term)}</div><h1>${esc(C.title)}</h1><div class="dept">${esc(C.department)}</div>
-<dl class="ci">${infoRows}</dl></div>
+<dl class="ci">${infoRows}</dl></div>${notices}
 <h2>Course description</h2>${desc}
 ${approach ? `<h2>Approach</h2>${approach}` : ''}
 ${books ? `<h2>Course book</h2>${books}` : ''}
 <h2>Weekly schedule</h2>${weeks}
 <h2>Assessment</h2>${assess}
 ${policies}
+${updated}
 </body></html>`;
 (async () => {
   const tmp = path.join(require('os').tmpdir(), `syllabus-${slug}.html`);
