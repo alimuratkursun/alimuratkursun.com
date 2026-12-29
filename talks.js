@@ -14,6 +14,8 @@ window.TALKS = [
  en:'Moments that Shook the We-Image in Türkiye’s Security Memory and the Defence Industry', tr:'Türkiye’nin Güvenlik Hafızasında Biz-İmajını Sarsan Anlar ve Savunma Sanayii'},
 {date:'2026-11-26',type:'seminar',lang:'tr',venue:'Filistin Okulu III, FSMVÜ ORDAM, Istanbul',
  en:'Israel’s Diplomatic Isolation from the International System', tr:'İsrail’in Uluslararası Sistemden Diplomatik İzolasyonu'},
+{date:'2026-11-18',type:'panel',kind:'Panel (moderator)',venue:'Middle East: Order from Within, SETA',url:'https://www.youtube.com/watch?v=cELArG-wDHc',
+ en:'Iran’s Postwar Strategy: Deterrence, Hormuz and Regional Order'},
 {date:'2026-11-07',type:'workshop',venue:'TRT World Forum',
  en:'The Day After the War: Towards a New Security Architecture?'},
 {date:'2026-11-03',type:'panel',kind:'Panel (moderator)',venue:'Middle East: Order from Within, SETA',url:'https://www.youtube.com/watch?v=RxVZqtAzMFE',
