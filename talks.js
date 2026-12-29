@@ -28,6 +28,8 @@ window.TALKS = [
  den:'A conversation on the Organization of Turkic States’ 2040 Vision and its turn towards a more pragmatic approach.'},
 {date:'2026-01-15',type:'media',kind:'Television',lang:'tr',venue:'Küresel Bakış, Ekotürk TV',url:'https://www.youtube.com/watch?v=VlPykMM8IZM',
  en:'How Are Regional Equations Taking Shape?', tr:'Bölgesel Denklemler Nasıl Şekilleniyor?'},
+{date:'2026-10-28',type:'panel',kind:'Panel (moderator)',venue:'Middle East: Order from Within, SETA',url:'https://www.youtube.com/watch?v=pmjZiFf6eAM&t=396s',
+ en:'A New Security Moment in the Middle East'},
 {date:'2026-10-20',type:'media',venue:'The Insider, War on the Rocks',url:'https://warontherocks.com/episode/the-insider/48162/after-assad-the-turkey-israel-collision-course/',
  en:'After Assad: The Turkey-Israel Collision Course',
  den:'A conversation on the argument of “Shrinking Buffers”.'}
