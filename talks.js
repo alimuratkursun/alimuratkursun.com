@@ -4,6 +4,8 @@
 // lang: 'tr' for talks given in Turkish (en = English translation of the title, tr = original Turkish title)
 // den: optional one-line description; kind: label shown instead of the type's (e.g. 'Television' for a media item)
 window.TALKS = [
+{date:'2026-12-30',type:'panel',kind:'Panel (moderator)',venue:'Middle East: Order from Within, SETA',url:'https://www.youtube.com/watch?v=n7zpryrRqIQ',
+ en:'Gulf Security Beyond Exclusive Dependence'},
 {date:'2026-12-19',type:'paper',lang:'tr',venue:'International Conference on Israel and Jewish Studies',
  en:'Israel as a Spoiler and the Search for Regional Order in the Middle East', tr:'Bir Düzen Bozucu Aktör Olarak İsrail ve Ortadoğu’da Bölgesel Düzen Arayışları'},
 {date:'2026-12-16',type:'paper',lang:'tr',venue:'2nd Marmara Political Science Congress',
@@ -28,7 +30,7 @@ window.TALKS = [
  den:'A conversation on the Organization of Turkic States’ 2040 Vision and its turn towards a more pragmatic approach.'},
 {date:'2026-01-15',type:'media',kind:'Television',lang:'tr',venue:'Küresel Bakış, Ekotürk TV',url:'https://www.youtube.com/watch?v=VlPykMM8IZM',
  en:'How Are Regional Equations Taking Shape?', tr:'Bölgesel Denklemler Nasıl Şekilleniyor?'},
-{date:'2026-10-28',type:'panel',kind:'Panel (moderator)',venue:'Middle East: Order from Within, SETA',url:'https://www.youtube.com/watch?v=pmjZiFf6eAM&t=396s',
+{date:'2026-10-28',type:'panel',kind:'Panel (moderator)',venue:'Middle East: Order from Within, SETA',url:'https://www.youtube.com/watch?v=pmjZiFf6eAM',
  en:'A New Security Moment in the Middle East'},
 {date:'2026-10-20',type:'media',venue:'The Insider, War on the Rocks',url:'https://warontherocks.com/episode/the-insider/48162/after-assad-the-turkey-israel-collision-course/',
  en:'After Assad: The Turkey-Israel Collision Course',
